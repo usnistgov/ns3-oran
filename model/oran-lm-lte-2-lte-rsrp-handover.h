@@ -28,8 +28,8 @@
  * employees is not subject to copyright protection within the United States.
  */
 
-#ifndef ORAN_LM_LTE_2_LTE_DISTANCE_HANDOVER_H
-#define ORAN_LM_LTE_2_LTE_DISTANCE_HANDOVER_H
+#ifndef ORAN_LM_LTE_2_LTE_RSRP_HANDOVER_H
+#define ORAN_LM_LTE_2_LTE_RSRP_HANDOVER_H
 
 #include "oran-data-repository.h"
 #include "oran-lm.h"
@@ -128,4 +128,4 @@ class OranLmLte2LteRsrpHandover : public OranLm
 
 } // namespace ns3
 
-#endif /* ORAN_LM_LTE_2_LTE_DISTANCE_HANDOVER_H */
+#endif /* ORAN_LM_LTE_2_LTE_RSRP_HANDOVER_H */

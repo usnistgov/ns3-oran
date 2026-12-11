@@ -187,7 +187,8 @@ OranLmLte2LteDistanceHandover::GetHandoverCommands(
     for (auto ueInfo : ueInfos)
     {
         double min = DBL_MAX;               // The minimum distance recorded.
-        uint64_t oldCellNodeId;             // The ID of the cell currently serving the UE.
+        uint64_t oldCellNodeId = 0;         // The ID of the cell currently serving the UE.
+        bool servingCellFound = false;      // Whether the serving eNB is in the repository.
         uint16_t newCellId = ueInfo.cellId; // The ID of the closest cell.
         for (const auto& enbInfo : enbInfos)
         {
@@ -219,12 +220,15 @@ OranLmLte2LteDistanceHandover::GetHandoverCommands(
                 // It is, so indicate record the ID of the cell that is
                 // currently serving the UE.
                 oldCellNodeId = enbInfo.nodeId;
+                servingCellFound = true;
             }
         }
 
         // Check if the ID of the closest cell is different from ID of the cell
-        // that is currently serving the UE
-        if (newCellId != ueInfo.cellId)
+        // that is currently serving the UE. Skip the UE if the serving eNB is
+        // not known yet (e.g. its first report has not reached the repository),
+        // since there is no valid E2 node to send the command to.
+        if (servingCellFound && newCellId != ueInfo.cellId)
         {
             // It is, so issue a handover command.
             Ptr<OranCommandLte2LteHandover> handoverCommand =
