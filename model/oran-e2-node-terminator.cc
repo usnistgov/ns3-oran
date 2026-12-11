@@ -223,7 +223,13 @@ OranE2NodeTerminator::ReceiveRegistrationResponse(uint64_t e2NodeId)
             }
         }
 
-        ScheduleNextSend();
+        // Registration responses arrive periodically. Only start the send
+        // loop if it is not already running, otherwise every response adds
+        // another send chain.
+        if (!m_sendEvent.IsPending())
+        {
+            ScheduleNextSend();
+        }
     }
 }
 
