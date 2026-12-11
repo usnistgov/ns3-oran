@@ -223,13 +223,7 @@ OranE2NodeTerminator::ReceiveRegistrationResponse(uint64_t e2NodeId)
             }
         }
 
-        // Registration responses arrive periodically. Only start the send
-        // loop if it is not already running, otherwise every response adds
-        // another send chain.
-        if (!m_sendEvent.IsPending())
-        {
-            ScheduleNextSend();
-        }
+        ScheduleNextSend();
     }
 }
 
@@ -350,7 +344,8 @@ OranE2NodeTerminator::ScheduleNextSend()
 {
     NS_LOG_FUNCTION(this);
 
-    if (m_active)
+    // Do not start a second send chain if a send is already scheduled.
+    if (m_active && !m_sendEvent.IsPending())
     {
         m_sendEvent = Simulator::Schedule(Seconds(m_sendIntervalRv->GetValue()),
                                           &OranE2NodeTerminator::DoSendReports,
