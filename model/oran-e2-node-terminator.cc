@@ -344,7 +344,8 @@ OranE2NodeTerminator::ScheduleNextSend()
 {
     NS_LOG_FUNCTION(this);
 
-    if (m_active)
+    // Do not start a second send chain if a send is already scheduled.
+    if (m_active && !m_sendEvent.IsPending())
     {
         m_sendEvent = Simulator::Schedule(Seconds(m_sendIntervalRv->GetValue()),
                                           &OranE2NodeTerminator::DoSendReports,
